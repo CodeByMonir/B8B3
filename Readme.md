@@ -205,7 +205,7 @@ Finally, `ORDER BY revenue DESC, event_id ASC` sorts events by highest revenue f
 
 **Viva Video Submission:**
 
-[Add your Google Drive or YouTube video link here]
+[Viva Video Link](https://drive.google.com/file/d/1ZNwrDe4MHJKDPO3FyaXLXXtqjCAhDvef/view?usp=sharing)
 
 Public video link.
 
