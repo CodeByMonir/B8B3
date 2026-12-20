@@ -1,10 +1,11 @@
 -- EventHive Management · queries.sql
 -- Database: PostgreSQL
--- Tables used: users, events, bookings
+-- Tables: users, events, bookings
 
--- Query 1
--- Booking history: history of every booking including organizer info.
--- INNER JOIN across all three tables, order by booking ID from lowest to highest.
+-- Query 1: Booking History
+-- Retrieve the complete booking history, including attendee and event information.
+-- Use INNER JOIN to connect bookings with users and events.
+-- Sort the results by booking ID in ascending order..
 
 select
     b.id as booking_id,
@@ -25,9 +26,11 @@ inner join events e
  order by b.id asc;
 
 
--- Query 2
--- Events with no booking history (no row at all in bookings).
--- An event with only cancelled bookings will also not add in history.
+-- Query 2: Events Without Booking History
+-- Retrieve events that have no booking records in the bookings table.
+-- Events with only cancelled bookings are also excluded because
+-- a booking record still exists for those events.
+-- Sort the results by event ID in ascending order.
 select
   e.id as event_id,
   e.title,
@@ -48,9 +51,11 @@ order by e.id asc
 
 
 
--- Query 3
--- Available tech events.
--- events in the tech category that have at least one available seat and start on or after 1 February 2027 at 09:00 in Dhaka..
+-- Query 3: Available Tech Events
+-- Retrieve tech events that have at least one available seat.
+-- Include events starting on or after February 1, 2027, at 09:00 AM
+-- (Dhaka time, UTC+06:00).
+-- Sort the results by event date and then event ID in ascending order.
 select
   id as event_id,
   title,
@@ -66,10 +71,13 @@ order by date asc, id asc;
 
 
 
--- Query 4
--- Ticket sales and revenue.
--- events with more than two confirmed bookings.
--- calculate revenue and shorting.
+-- Query 4: Ticket Sales and Revenue
+-- Retrieve events with more than two confirmed bookings.
+-- Calculate the total number of confirmed bookings,
+-- total tickets sold, and total revenue for each event.
+-- Exclude cancelled bookings from the calculations.
+-- Sort the results by revenue in descending order,
+-- using event ID in ascending order to break ties.
 select
   e.id as event_id,
   e.title,
